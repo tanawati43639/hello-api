@@ -11,5 +11,5 @@ patches:
 
 images:
   - name: hello-api                           # ชื่อใน base/deployment.yaml
-    newName: youracr.azurecr.io/hello-api     # <-- แก้เป็น ACR ของคุณ
-    newTag: dev-latest                        # Jenkins จะ set ค่านี้ตอน deploy
+    newName: ghcr.io/tanawati43639/hello-api
+    newTag: latest

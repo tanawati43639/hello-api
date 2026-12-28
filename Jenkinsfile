@@ -30,7 +30,7 @@ pipeline {
       // Jenkins ไม่ได้ kubectl apply ตรงเข้า cluster เลย (นี่คือหัวใจของ GitOps)
       steps {
         dir('k8s/overlays/dev') {
-          sh "kustomize edit set image hello-api=${GHCR_REPO}:${TAG}"
+          sh "sed -i 's|newTag:.*|newTag: ${TAG}|' kustomization.yaml"
         }
         sh """
           git config user.email "jenkins@ci.local"
