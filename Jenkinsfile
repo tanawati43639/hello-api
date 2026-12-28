@@ -25,28 +25,5 @@ pipeline {
       }
     }
 
-    stage('Update manifest (dev)') {
-      // Jenkins แค่แก้ tag ใน git -> ArgoCD เห็น commit แล้ว sync ให้เอง
-      // Jenkins ไม่ได้ kubectl apply ตรงเข้า cluster เลย (นี่คือหัวใจของ GitOps)
-      steps {
-        withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
-          sh """
-            git checkout main
-            git pull --rebase https://\$GIT_USER:\$GIT_PASS@github.com/tanawati43639/hello-api.git main
-          """
-        }
-        dir('k8s/overlays/dev') {
-          sh "sed -i 's|newTag:.*|newTag: ${TAG}|' kustomization.yaml"
-        }
-        withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
-          sh """
-            git config user.email "jenkins@ci.local"
-            git config user.name  "jenkins"
-            git commit -am "ci: deploy ${TAG} to dev"
-            git push https://\$GIT_USER:\$GIT_PASS@github.com/tanawati43639/hello-api.git main
-          """
-        }
-      }
-    }
   }
 }
