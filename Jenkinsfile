@@ -32,13 +32,15 @@ pipeline {
         dir('k8s/overlays/dev') {
           sh "sed -i 's|newTag:.*|newTag: ${TAG}|' kustomization.yaml"
         }
-        sh """
-          git checkout main
-          git config user.email "jenkins@ci.local"
-          git config user.name  "jenkins"
-          git commit -am "ci: deploy ${TAG} to dev"
-          git push origin main
-        """
+        withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+          sh """
+            git checkout main
+            git config user.email "jenkins@ci.local"
+            git config user.name  "jenkins"
+            git commit -am "ci: deploy ${TAG} to dev"
+            git push https://\$GIT_USER:\$GIT_PASS@github.com/tanawati43639/hello-api.git main
+          """
+        }
       }
     }
   }
