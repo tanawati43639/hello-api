@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitlab.com/yourorg/hello-api.git   # <-- แก้เป็น repo ของคุณ
+    repoURL: https://github.com/tanawati43639/hello-api.git
     targetRevision: main
     path: k8s/overlays/dev                               # ArgoCD เฝ้าดูโฟลเดอร์นี้
   destination:
