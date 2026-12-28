@@ -12,4 +12,4 @@ patches:
 images:
   - name: hello-api                           # ชื่อใน base/deployment.yaml
     newName: ghcr.io/tanawati43639/hello-api
-    newTag: latest
+    newTag: 11-cc92552
