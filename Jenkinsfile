@@ -25,22 +25,6 @@ pipeline {
       }
     }
 
-    stage('Update manifest (dev)') {
-      steps {
-        withCredentials([usernamePassword(credentialsId: 'github-creds', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
-          sh """
-            git checkout main
-            git pull --rebase https://\$GIT_USER:\$GIT_PASS@github.com/tanawati43639/hello-api.git main
-            sed -i 's|newTag:.*|newTag: ${TAG}|' k8s/overlays/dev/kustomization.yaml
-            git config user.email "jenkins@ci.local"
-            git config user.name  "jenkins"
-            git add k8s/overlays/dev/kustomization.yaml
-            git commit -m "ci: deploy ${TAG} to dev"
-            git push https://\$GIT_USER:\$GIT_PASS@github.com/tanawati43639/hello-api.git main
-          """
-        }
-      }
-    }
 
   }
 }
