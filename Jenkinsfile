@@ -2,9 +2,8 @@ pipeline {
   agent any
 
   environment {
-    ACR_NAME = 'youracr'                          // ชื่อ ACR (ไม่ต้องมี .azurecr.io)
-    IMAGE    = 'youracr.azurecr.io/hello-api'     // <-- แก้เป็นของคุณ
-    TAG      = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(7)}"
+    GHCR_REPO = 'ghcr.io/tanawati43639/hello-api'
+    TAG       = "${env.BUILD_NUMBER}-${env.GIT_COMMIT.take(7)}"
   }
 
   stages {
@@ -12,15 +11,17 @@ pipeline {
     stage('Build image') {
       steps {
         dir('app') {
-          sh "docker build -t ${IMAGE}:${TAG} ."
+          sh "docker build -t ${GHCR_REPO}:${TAG} ."
         }
       }
     }
 
-    stage('Push to ACR') {
+    stage('Push to GHCR') {
       steps {
-        sh "az acr login --name ${ACR_NAME}"
-        sh "docker push ${IMAGE}:${TAG}"
+        withCredentials([string(credentialsId: 'ghcr-token', variable: 'GH_TOKEN')]) {
+          sh "echo \$GH_TOKEN | docker login ghcr.io -u tanawati43639 --password-stdin"
+        }
+        sh "docker push ${GHCR_REPO}:${TAG}"
       }
     }
 
@@ -29,7 +30,7 @@ pipeline {
       // Jenkins ไม่ได้ kubectl apply ตรงเข้า cluster เลย (นี่คือหัวใจของ GitOps)
       steps {
         dir('k8s/overlays/dev') {
-          sh "kustomize edit set image hello-api=${IMAGE}:${TAG}"
+          sh "kustomize edit set image hello-api=${GHCR_REPO}:${TAG}"
         }
         sh """
           git config user.email "jenkins@ci.local"
