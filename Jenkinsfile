@@ -33,6 +33,7 @@ pipeline {
           sh "sed -i 's|newTag:.*|newTag: ${TAG}|' kustomization.yaml"
         }
         sh """
+          git checkout main
           git config user.email "jenkins@ci.local"
           git config user.name  "jenkins"
           git commit -am "ci: deploy ${TAG} to dev"
