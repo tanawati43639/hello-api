@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: hello-api-prod
+
+resources:
+  - ../../base
+
+patches:
+  - path: replicas.yaml
+
+images:
+  - name: hello-api
+    newName: youracr.azurecr.io/hello-api     # <-- แก้เป็น ACR ของคุณ
+    newTag: prod-latest

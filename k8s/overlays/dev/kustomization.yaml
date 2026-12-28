@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: hello-api-dev
+
+resources:
+  - ../../base              # ดึง base มาทั้งชุด
+
+patches:
+  - path: replicas.yaml     # patch เฉพาะ dev
+
+images:
+  - name: hello-api                           # ชื่อใน base/deployment.yaml
+    newName: youracr.azurecr.io/hello-api     # <-- แก้เป็น ACR ของคุณ
+    newTag: dev-latest                        # Jenkins จะ set ค่านี้ตอน deploy

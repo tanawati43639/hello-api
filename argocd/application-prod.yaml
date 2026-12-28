@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-api-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://gitlab.com/yourorg/hello-api.git   # <-- แก้เป็น repo ของคุณ
+    targetRevision: main
+    path: k8s/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hello-api-prod
+  syncPolicy:
+    # prod: ตั้งใจไม่ใส่ automated -> ให้คนกด Sync เองใน ArgoCD UI
+    # (เป็นด่าน gate ก่อนขึ้น prod กันของขึ้นเองโดยไม่ตั้งใจ)
+    syncOptions:
+      - CreateNamespace=true

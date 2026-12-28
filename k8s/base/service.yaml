@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-api
+spec:
+  selector:
+    app: hello-api          # จับคู่กับ label ของ pod
+  ports:
+    - port: 80
+      targetPort: 8000
